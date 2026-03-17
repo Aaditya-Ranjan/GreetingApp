@@ -37,12 +37,20 @@ public class GreetingService implements IGreetingService {
     @Override
     public List<Greeting> listAllGreetings() { return greetingRepository.findAll(); }
 
-    // UC7: Edit greeting
     @Override
     public Greeting editGreeting(long id, Greeting updatedGreeting) {
         Greeting existing = greetingRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Greeting not found with id: " + id));
         existing.setMessage(updatedGreeting.getMessage());
         return greetingRepository.save(existing);
+    }
+
+    // UC8: Delete greeting
+    @Override
+    public String deleteGreeting(long id) {
+        greetingRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Greeting not found with id: " + id));
+        greetingRepository.deleteById(id);
+        return "Greeting with id " + id + " deleted successfully!";
     }
 }

@@ -10,4 +10,5 @@ public interface IGreetingService {
     Greeting findGreetingById(long id);
     List<Greeting> listAllGreetings();
     Greeting editGreeting(long id, Greeting greeting);
+    String deleteGreeting(long id);
 }
