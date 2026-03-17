@@ -34,9 +34,15 @@ public class GreetingService implements IGreetingService {
                 .orElseThrow(() -> new RuntimeException("Greeting not found with id: " + id));
     }
 
-    // UC6: List all greetings
     @Override
-    public List<Greeting> listAllGreetings() {
-        return greetingRepository.findAll();
+    public List<Greeting> listAllGreetings() { return greetingRepository.findAll(); }
+
+    // UC7: Edit greeting
+    @Override
+    public Greeting editGreeting(long id, Greeting updatedGreeting) {
+        Greeting existing = greetingRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Greeting not found with id: " + id));
+        existing.setMessage(updatedGreeting.getMessage());
+        return greetingRepository.save(existing);
     }
 }
