@@ -1,7 +1,9 @@
 package com.bridgelabz.greetingapp.service;
 
 import com.bridgelabz.greetingapp.model.Greeting;
+import com.bridgelabz.greetingapp.model.GreetingDTO;
 
 public interface IGreetingService {
     Greeting getGreeting();
+    Greeting getSmartGreeting(GreetingDTO dto);
 }
