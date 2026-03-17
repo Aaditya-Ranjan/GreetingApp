@@ -2,19 +2,24 @@ package com.bridgelabz.greetingapp.service;
 
 import com.bridgelabz.greetingapp.model.Greeting;
 import com.bridgelabz.greetingapp.model.GreetingDTO;
+import com.bridgelabz.greetingapp.repository.GreetingRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 @Service
 public class GreetingService implements IGreetingService {
 
+    @Autowired
+    private GreetingRepository greetingRepository;
+
     @Override
     public Greeting getGreeting() {
-        return new Greeting(1, "Hello World");
+        return new Greeting("Hello World");
     }
 
-    // UC3: Smart greeting based on what user provides
+    // UC3 + UC4: Build smart message and save to repository
     @Override
-    public Greeting getSmartGreeting(GreetingDTO dto) {
+    public Greeting saveGreeting(GreetingDTO dto) {
         String message;
         boolean hasFirst = dto.getFirstName() != null && !dto.getFirstName().isBlank();
         boolean hasLast  = dto.getLastName()  != null && !dto.getLastName().isBlank();
@@ -28,6 +33,8 @@ public class GreetingService implements IGreetingService {
         } else {
             message = "Hello World";
         }
-        return new Greeting(1, message);
+
+        Greeting greeting = new Greeting(message);
+        return greetingRepository.save(greeting);
     }
 }

@@ -5,5 +5,5 @@ import com.bridgelabz.greetingapp.model.GreetingDTO;
 
 public interface IGreetingService {
     Greeting getGreeting();
-    Greeting getSmartGreeting(GreetingDTO dto);
+    Greeting saveGreeting(GreetingDTO dto);
 }

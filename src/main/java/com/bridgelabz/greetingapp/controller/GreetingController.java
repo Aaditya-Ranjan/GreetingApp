@@ -23,11 +23,11 @@ public class GreetingController {
         return greetingService.getGreeting();
     }
 
-    // UC3: curl -X POST -H "Content-Type: application/json"
-    //      -d '{"firstName":"Mark","lastName":"Taylor"}'
-    //      http://localhost:8080/greeting -w "\n"
+    // UC3 & UC4: curl -X POST -H "Content-Type: application/json"
+    //            -d '{"firstName":"Mark","lastName":"Taylor"}'
+    //            http://localhost:8080/greeting -w "\n"
     @PostMapping
-    public Greeting smartGreeting(@RequestBody GreetingDTO dto) {
-        return greetingService.getSmartGreeting(dto);
+    public Greeting saveGreeting(@RequestBody GreetingDTO dto) {
+        return greetingService.saveGreeting(dto);
     }
 }
