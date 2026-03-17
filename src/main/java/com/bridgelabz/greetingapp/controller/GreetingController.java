@@ -23,7 +23,14 @@ public class GreetingController {
     @GetMapping("/{id}")
     public Greeting findGreetingById(@PathVariable long id) { return greetingService.findGreetingById(id); }
 
-    // UC6: curl localhost:8080/greetings -w "\n"
     @GetMapping("/all")
     public List<Greeting> listAllGreetings() { return greetingService.listAllGreetings(); }
+
+    // UC7: curl -X PUT -H "Content-Type: application/json"
+    //      -d '{"message":"Hello Updated!"}'
+    //      http://localhost:8080/greeting/1 -w "\n"
+    @PutMapping("/{id}")
+    public Greeting editGreeting(@PathVariable long id, @RequestBody Greeting greeting) {
+        return greetingService.editGreeting(id, greeting);
+    }
 }

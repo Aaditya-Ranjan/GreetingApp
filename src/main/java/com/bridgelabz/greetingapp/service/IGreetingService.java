@@ -9,4 +9,5 @@ public interface IGreetingService {
     Greeting saveGreeting(GreetingDTO dto);
     Greeting findGreetingById(long id);
     List<Greeting> listAllGreetings();
+    Greeting editGreeting(long id, Greeting greeting);
 }
