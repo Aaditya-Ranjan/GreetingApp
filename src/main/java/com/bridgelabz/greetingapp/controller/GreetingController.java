@@ -1,6 +1,8 @@
 package com.bridgelabz.greetingapp.controller;
 
 import com.bridgelabz.greetingapp.model.Greeting;
+import com.bridgelabz.greetingapp.service.IGreetingService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -9,10 +11,12 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/greeting")
 public class GreetingController {
 
-    // UC1: curl localhost:8080/greeting -w "\n"
-    // Returns JSON: {"id":1,"message":"Hello World"}
+    @Autowired
+    private IGreetingService greetingService;
+
+    // UC1 & UC2: curl localhost:8080/greeting -w "\n"
     @GetMapping
     public Greeting greeting() {
-        return new Greeting(1, "Hello World");
+        return greetingService.getGreeting();
     }
 }
