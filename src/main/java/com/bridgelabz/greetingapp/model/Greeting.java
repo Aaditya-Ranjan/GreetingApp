@@ -1,11 +1,23 @@
 package com.bridgelabz.greetingapp.model;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "greeting")
 public class Greeting {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
     private String message;
 
-    public Greeting(long id, String message) {
-        this.id = id;
+    public Greeting() {}
+
+    public Greeting(String message) {
         this.message = message;
     }
 
