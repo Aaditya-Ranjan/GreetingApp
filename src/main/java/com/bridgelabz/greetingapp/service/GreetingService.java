@@ -17,7 +17,6 @@ public class GreetingService implements IGreetingService {
         return new Greeting("Hello World");
     }
 
-    // UC3 + UC4: Build smart message and save to repository
     @Override
     public Greeting saveGreeting(GreetingDTO dto) {
         String message;
@@ -33,8 +32,13 @@ public class GreetingService implements IGreetingService {
         } else {
             message = "Hello World";
         }
+        return greetingRepository.save(new Greeting(message));
+    }
 
-        Greeting greeting = new Greeting(message);
-        return greetingRepository.save(greeting);
+    // UC5: Find by id
+    @Override
+    public Greeting findGreetingById(long id) {
+        return greetingRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Greeting not found with id: " + id));
     }
 }
